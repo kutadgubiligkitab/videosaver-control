@@ -37,4 +37,5 @@ Each GitHub release here has `VideoSaver-<version>.apk` and `update.json`
 ## Key generator
 
 `keygen/index.html` (served by GitHub Pages) is the owner's activation-key page. The signing key inside is
-encrypted with the page password (PBKDF2 600k + AES-GCM); the password is not in this repo.
+encrypted with the owner's page password (PBKDF2 2M + AES-GCM); the password is not in this repo.
+Since app 1.4 the page makes v2 keys (128 chars) that also carry the content key the app needs; 1.3 keys no longer work in 1.4.
