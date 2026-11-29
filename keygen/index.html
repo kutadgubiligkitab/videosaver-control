@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="light dark">
+<title>ئاكتىپلاش ئاچقۇچى</title>
+<style>
+:root{--bg1:#F5EFE3;--bg2:#EDE3D1;--ink:#3B2F22;--sub:#9A8669;--mut:#8C7A62;--acc:#A8803F;--card:#FFFCF6;--line:#E3D5BB;--err:#C8473F;--ok:#5E9E6E}
+@media (prefers-color-scheme:dark){:root{--bg1:#15161B;--bg2:#0B0B0F;--ink:#ECEEF2;--sub:#A5A9B3;--mut:#7D818B;--acc:#D9DCE2;--card:#1C1D23;--line:#2C2E36;--err:#E5484D;--ok:#58D68D}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(var(--bg1),var(--bg2)) fixed;color:var(--ink);font:300 16px/1.55 -apple-system,"SF Arabic","Geeza Pro","UKIJ Tuz Tom",sans-serif;padding:max(28px,env(safe-area-inset-top)) 18px 28px}
+main{max-width:460px;margin:0 auto}
+h1{font-weight:300;font-size:23px;text-align:center;margin:6px 0 2px;letter-spacing:.01em}
+.sub{text-align:center;color:var(--sub);font-size:13px;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+input{width:100%;font:400 17px -apple-system,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none}
+input:focus{border-color:var(--acc)}
+.ltr{direction:ltr;text-align:center;font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.row{display:flex;gap:10px;margin-top:12px}
+button{flex:1;font:400 16px -apple-system,sans-serif;border-radius:22px;padding:11px 14px;border:1px solid var(--acc);background:var(--acc);color:var(--card)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.5}
+.key{direction:ltr;font:500 15px/1.7 ui-monospace,Menlo,monospace;word-break:break-all;text-align:center;letter-spacing:.04em;user-select:all;-webkit-user-select:all;margin:4px 0 0}
+.msg{font-size:14px;margin:10px 0 0;text-align:center;min-height:1px}
+.err{color:var(--err)}.ok{color:var(--ok)}
+.hist{font-size:14px}
+.hist div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.hist div:first-child{border-top:0}
+.hist .c{direction:ltr;font-family:ui-monospace,Menlo,monospace}
+.hist small{color:var(--mut)}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>ئاكتىپلاش ئاچقۇچى</h1>
+  <p class="sub">ۋىدىيو ساقلاش · پەقەت ئەپ ئىگىسى ئۈچۈن</p>
+
+  <form id="lockForm" class="card" autocomplete="on">
+    <input type="text" name="username" autocomplete="username" value="VideoSaver" class="hide" readonly>
+    <label for="pw">ئىم</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" class="ltr" required>
+    <div class="row"><button id="unlockBtn" type="submit">ئېچىش</button></div>
+    <p id="lockMsg" class="msg"></p>
+  </form>
+
+  <section id="gen" class="hide">
+    <form id="genForm" class="card">
+      <label for="code">ئۈسكۈنە نومۇرى</label>
+      <input id="code" class="ltr" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXXX-XXXXX" required>
+      <label for="name" style="margin-top:12px">ئىسىم (ئىختىيارىي)</label>
+      <input id="name" autocomplete="off">
+      <div class="row"><button type="submit">ئاچقۇچ ھاسىل قىلىش</button></div>
+      <p id="genMsg" class="msg"></p>
+    </form>
+
+    <div id="out" class="card hide">
+      <label id="outFor"></label>
+      <p id="key" class="key"></p>
+      <div class="row">
+        <button id="copyBtn" type="button">كۆچۈرۈش</button>
+        <button id="shareBtn" type="button" class="ghost">ئەۋەتىش</button>
+      </div>
+      <p id="outMsg" class="msg"></p>
+    </div>
+
+    <div class="card">
+      <label>بېرىلگەن ئاچقۇچلار (پەقەت بۇ تېلېفوندا ساقلىنىدۇ)</label>
+      <div id="hist" class="hist"></div>
+    </div>
+  </section>
+
+  <p class="foot">قۇتادغۇبىلىك كىتابخانىسى</p>
+</main>
+<script>
+"use strict";
+const BLOB = {"v":1,"iter":600000,"salt":"YNx6yJ/ODb9LovzWaSGjyg==","iv":"dKfkKOFbKWStPkD3","ct":"hHdQWKk2lAGU+5p61fdmo1aGaUto3+qLqAd1tJmjpnj2Tok48AluwspWglLFpGv1EWFbjaSRi5JRe9SDVEBvX/bQLYWViVcjT5X95sXy0an2sSRcBy35XC9DG+TuMPkqgEBlU9Xf4uv3jJKuBah7h1FI/YEYhWTcUr1YHZ5z0sNYZ8K0QgRQTdThxRRCPT5LbZ79bfQsaqrGSw=="};
+const PUB_HEX = "3059301306072a8648ce3d020106082a8648ce3d030107034200048522d882597407e7a041e9dbb9f345f92f3da2e12cf24dc5ff19e18460300c6cb0685acc878c19f9a890fcfac83e89c330f01a93483d2d669587dd33a1f78fba";
+const A = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+const te = new TextEncoder();
+const $ = id => document.getElementById(id);
+const hex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+function base32(bytes) {
+  let out = "", buf = 0, bits = 0;
+  for (const b of bytes) { buf = (buf << 8) | b; bits += 8; while (bits >= 5) { bits -= 5; out += A[(buf >> bits) & 31]; } buf &= 0xff; }
+  if (bits > 0) out += A[(buf << (5 - bits)) & 31];
+  return out;
+}
+function normalize(s) {
+  let o = "";
+  for (let ch of (s || "").toUpperCase()) {
+    ch = ({O: "0", I: "1", L: "1", U: "V"})[ch] || ch;
+    if (A.includes(ch)) o += ch;
+  }
+  return o;
+}
+const group = (s, n = 5) => s.match(new RegExp(".{1," + n + "}", "g")).join("-");
+async function checkChar(body9) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", te.encode("chk:" + body9)));
+  return A[d[0] >> 3];
+}
+async function isValidCode(c) { return c.length === 10 && (await checkChar(c.slice(0, 9))) === c[9]; }
+
+async function unlock(password) {
+  const base = await crypto.subtle.importKey("raw", te.encode(password), "PBKDF2", false, ["deriveKey"]);
+  const aes = await crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(BLOB.salt), iterations: BLOB.iter, hash: "SHA-256"},
+    base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const pkcs8 = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(BLOB.iv)}, aes, b64(BLOB.ct));
+  return crypto.subtle.importKey("pkcs8", pkcs8, {name: "ECDSA", namedCurve: "P-256"}, false, ["sign"]);
+}
+async function makeKey(priv, code) {
+  const msg = te.encode("VS-ACT-1:" + code);
+  const sig = new Uint8Array(await crypto.subtle.sign({name: "ECDSA", hash: "SHA-256"}, priv, msg));
+  const pub = await crypto.subtle.importKey("spki", hex(PUB_HEX), {name: "ECDSA", namedCurve: "P-256"}, false, ["verify"]);
+  if (!(await crypto.subtle.verify({name: "ECDSA", hash: "SHA-256"}, pub, sig, msg))) throw new Error("self-check");
+  return group(base32(sig));
+}
+
+if (typeof module !== "undefined") { module.exports = {unlock, makeKey, normalize, isValidCode, base32, group}; }
+else {
+  let priv = null;
+  const H = "vs-keygen-history";
+  const hist = () => { try { return JSON.parse(localStorage.getItem(H) || "[]"); } catch (e) { return []; } };
+  function drawHist() {
+    const h = hist(), el = $("hist"); el.textContent = "";
+    if (!h.length) { el.innerHTML = "<small>تېخى يوق</small>"; return; }
+    for (const r of h.slice().reverse()) {
+      const d = document.createElement("div");
+      const a = document.createElement("span"); a.textContent = r.name || "—";
+      const c = document.createElement("span"); c.className = "c"; c.textContent = group(r.code);
+      const t = document.createElement("small"); t.textContent = r.date;
+      d.append(a, c, t); el.append(d);
+    }
+  }
+  $("lockForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("unlockBtn").disabled = true; $("lockMsg").className = "msg"; $("lockMsg").textContent = "ئېچىلىۋاتىدۇ…";
+    try {
+      priv = await unlock($("pw").value.trim());
+      $("lockForm").classList.add("hide"); $("gen").classList.remove("hide"); drawHist(); $("code").focus();
+    } catch (err) {
+      $("lockMsg").className = "msg err"; $("lockMsg").textContent = "ئىم خاتا";
+    }
+    $("unlockBtn").disabled = false;
+  });
+  let lastKey = "";
+  $("genForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const code = normalize($("code").value), name = $("name").value.trim();
+    $("genMsg").className = "msg"; $("genMsg").textContent = "";
+    if (!(await isValidCode(code))) {
+      $("genMsg").className = "msg err"; $("genMsg").textContent = "نومۇر خاتا، قايتا تەكشۈرۈڭ (10 ھەرپ-سان بولۇشى كېرەك)";
+      $("out").classList.add("hide"); return;
+    }
+    try {
+      lastKey = await makeKey(priv, code);
+      $("outFor").textContent = (name ? name + " · " : "") + group(code);
+      $("key").textContent = lastKey; $("outMsg").textContent = "";
+      $("out").classList.remove("hide");
+      const h = hist().filter(r => r.code !== code);
+      h.push({code, name, date: new Date().toISOString().slice(0, 10)});
+      localStorage.setItem(H, JSON.stringify(h)); drawHist();
+    } catch (err) {
+      $("genMsg").className = "msg err"; $("genMsg").textContent = "خاتالىق كۆرۈلدى، بەتنى قايتا ئېچىڭ";
+    }
+  });
+  $("copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(lastKey); $("outMsg").className = "msg ok"; $("outMsg").textContent = "كۆچۈرۈلدى"; }
+    catch (e) { $("outMsg").textContent = "ئاچقۇچنى بېسىپ تۇرۇپ كۆچۈرۈڭ"; }
+  });
+  $("shareBtn").addEventListener("click", async () => {
+    if (navigator.share) { try { await navigator.share({text: lastKey}); } catch (e) {} }
+    else $("copyBtn").click();
+  });
+}
+</script>
+</body>
+</html>

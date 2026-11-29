@@ -1,0 +1,40 @@
+# videosaver-control
+
+Public control files for the VideoSaver Android app (the app reads them without a token).
+Edit them on GitHub: open the file → ✏️ → change → **Commit changes**. Phones see a change within about 10 minutes.
+
+| File | Read by | Purpose |
+|---|---|---|
+| `status.json` | **old builds only** (1.2 and earlier) | `{"enabled": false, "message": "..."}` blocks every old build and shows the message. |
+| `status-v2.json` | 1.3 and later | Same format; blocks every new build. Normally `{"enabled": true, "message": ""}`. |
+| `revoked.json` | 1.3 and later | `{"revoked": ["ABCDE-FGHJK"]}` locks those phones (device codes from the key generator's list). Remove a code to unlock it again. |
+
+## Block old builds (after 1.3 is out)
+
+Set `status.json` to:
+
+```json
+{"enabled": false, "message": "بۇ نەشر توختىتىلدى. ئەپ ئىگىسىدىن يېڭى نەشرىنى ئېلىپ قاچىلاڭ"}
+```
+
+1.3+ ignores `status.json`, so new builds keep working.
+
+## Revoke one phone
+
+```json
+{"revoked": ["ABCDE-FGHJK", "KLMNP-QRSTV"]}
+```
+
+Codes may be written with or without the dash, upper or lower case. The phone locks the next time it is online
+(start, resume, or a download). Taking a code out of the list unlocks it again with its old key.
+
+## Updates
+
+Each GitHub release here has `VideoSaver-<version>.apk` and `update.json`
+(`versionCode`, `versionName`, `apk`, `sha256`, `notes`). 1.3+ checks
+`releases/latest/download/update.json` on start and offers the update.
+
+## Key generator
+
+`keygen/index.html` (served by GitHub Pages) is the owner's activation-key page. The signing key inside is
+encrypted with the page password (PBKDF2 600k + AES-GCM); the password is not in this repo.
