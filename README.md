@@ -40,3 +40,10 @@ Each GitHub release here has `VideoSaver-<version>.apk` and `update.json`
 `keygen/index.html` (served by GitHub Pages) is the owner's activation-key page. The signing key inside is
 encrypted with the owner's page password (PBKDF2 2M + AES-GCM); the password is not in this repo.
 Since app 1.4 the page makes v2 keys (128 chars) that also carry the content key the app needs; 1.3 keys no longer work in 1.4.
+
+## iPhone shortcut
+
+The signed shortcut (`ios/VideoSaver.shortcut`, v8+) is installed from
+<https://kutadgubiligkitab.github.io/videosaver-control/ios/>.
+It reads `status-ios.json`. Older copies of the shortcut still read `status.json`.
+
