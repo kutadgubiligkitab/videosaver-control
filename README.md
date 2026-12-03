@@ -5,9 +5,10 @@ Edit them on GitHub: open the file → ✏️ → change → **Commit changes**.
 
 | File | Read by | Purpose |
 |---|---|---|
-| `status.json` | **old builds only** (1.2 and earlier) | `{"enabled": false, "message": "..."}` blocks every old build and shows the message. |
-| `status-v2.json` | 1.3 and later | Same format; blocks every new build. Normally `{"enabled": true, "message": ""}`. |
-| `revoked.json` | 1.3 and later | `{"revoked": ["ABCDE-FGHJK"]}` locks those phones (device codes from the key generator's list). Remove a code to unlock it again. |
+| `status.json` | **old Android builds only** (1.2 and earlier) | `{"enabled": false, "message": "..."}` blocks every old Android build and shows the message. |
+| `status-v2.json` | Android 1.3 and later | Same format; blocks every new Android build. Normally `{"enabled": true, "message": ""}`. |
+| `status-ios.json` | iPhone Shortcuts shortcut (v8+) | Same format; blocks the iPhone shortcut. Normally `{"enabled": true, "message": ""}`. |
+| `revoked.json` | Android 1.3 and later | `{"revoked": ["ABCDE-FGHJK"]}` locks those phones (device codes from the key generator's list). Remove a code to unlock it again. |
 
 ## Block old builds (after 1.3 is out)
 
@@ -17,7 +18,7 @@ Set `status.json` to:
 {"enabled": false, "message": "بۇ نەشر توختىتىلدى. ئەپ ئىگىسىدىن يېڭى نەشرىنى ئېلىپ قاچىلاڭ"}
 ```
 
-1.3+ ignores `status.json`, so new builds keep working.
+1.3+ ignores `status.json`, so new Android builds keep working. The iPhone shortcut v8+ reads `status-ios.json` and also ignores `status.json`.
 
 ## Revoke one phone
 
