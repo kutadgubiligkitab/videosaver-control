@@ -1,0 +1,9 @@
+{
+  "name": "videosaver",
+  "account_id": "2659a7f49b682681c1c87ba7204a0905",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./site"
+  }
+}
