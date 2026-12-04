@@ -124,11 +124,18 @@ const PAGE = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="ستاتىستىكا">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="https://videosaver-8mu.pages.dev/icon.png">
+<link rel="apple-touch-icon" href="https://videosaver-8mu.pages.dev/icon.png">
 <title>ئىشلىتىش ستاتىستىكىسى</title>
 <style>
   body { font-family: system-ui, "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif; background:#f6f1e8; color:#3b2f25; margin:0; padding:2rem 1.1rem 3rem; line-height:1.7; font-weight:300; }
   main { max-width: 34rem; margin: 0 auto; }
-  h1 { font-size:1.3rem; font-weight:500; margin:0 0 .2rem; }
+  .head { display:flex; align-items:center; gap:.7rem; margin:0 0 .2rem; }
+  .head h1 { margin:0; }
+  .logo { width:2.4rem; height:2.4rem; border-radius:.55rem; display:block; flex:0 0 auto; box-shadow:0 3px 8px rgba(59,47,37,.14); }
+  h1 { font-size:1.3rem; font-weight:500; }
   h2 { font-size:1rem; font-weight:500; margin:2rem 0 .6rem; color:#5b3a7a; }
   .sub { font-size:.85rem; color:rgba(59,47,37,.65); margin:0 0 1.2rem; }
   table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
@@ -148,7 +155,10 @@ const PAGE = `<!DOCTYPE html>
 </head>
 <body>
 <main>
-  <h1>ئىشلىتىش ستاتىستىكىسى</h1>
+  <div class="head">
+    <img class="logo" src="https://videosaver-8mu.pages.dev/icon.png" width="1024" height="1024" alt="">
+    <h1>ئىشلىتىش ستاتىستىكىسى</h1>
+  </div>
   <p class="sub" id="upd">...</p>
   <p id="err"></p>
   <div id="app"></div>
