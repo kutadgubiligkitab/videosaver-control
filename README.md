@@ -7,7 +7,7 @@ Edit them on GitHub: open the file → ✏️ → change → **Commit changes**.
 |---|---|---|
 | `status.json` | **old Android builds only** (1.2 and earlier) | `{"enabled": false, "message": "..."}` blocks every old Android build and shows the message. |
 | `status-v2.json` | Android 1.3 and later | Same format; blocks every new Android build. Normally `{"enabled": true, "message": ""}`. |
-| `status-ios.json` | iPhone Shortcuts shortcut (v8+) | Same format; blocks the iPhone shortcut. Normally `{"enabled": true, "message": ""}`. |
+| `status-ios.json` | iPhone Shortcuts shortcut (v8+) | Kill switch plus (v9+) update notice. v8 only reads `enabled` and `message`; extra fields are ignored. Normally `enabled` is `true`. |
 | `revoked.json` | Android 1.3 and later | `{"revoked": ["ABCDE-FGHJK"]}` locks those phones (device codes from the key generator's list). Remove a code to unlock it again. |
 
 ## Block old builds (after 1.3 is out)
@@ -43,7 +43,27 @@ Since app 1.4 the page makes v2 keys (128 chars) that also carry the content key
 
 ## iPhone shortcut
 
-The signed shortcut (`ios/VideoSaver.shortcut`, v8+) is installed from
+The signed shortcut (`ios/VideoSaver.shortcut`, currently v9) is installed from
 <https://kutadgubiligkitab.github.io/videosaver-control/ios/>.
-It reads `status-ios.json`. Older copies of the shortcut still read `status.json`.
+It reads `status-ios.json`. v8 only uses `enabled` and `message` (and optional `ttwid`).
+v9+ also reads:
+
+| Field | Purpose |
+|---|---|
+| `latest` | Integer version number of the shortcut file that is live on the install page. If the copy on the phone is lower, the shortcut shows an update notice. |
+| `update_url` | Optional. Page opened by the «قاچىلاش» button. Defaults to the install page. |
+| `update_message` | Optional. The notice text, which you can change for each release without rebuilding the shortcut. If this field is missing or empty, the shortcut shows: `يېڭى نەشرى چىقتى، خاتالىقلار تۈزىتىلدى. يېڭى نەشرىنى قاچىلاڭ.` |
+
+The user can tap «كېيىنچە» and continue saving. If the phone cannot fetch the JSON, the shortcut continues silently.
+
+Older copies of the shortcut (before v8) still read `status.json`.
+
+### Publishing a new iPhone version (example: 10)
+
+1. In the shortcut source, set `@appVer` to `"10"`, then build and sign.
+2. Replace `ios/VideoSaver.shortcut`, update the install page (`نەشرى: 10` and the download link `?v=10`), commit, and push. Leave `latest` unchanged for now.
+3. Wait until <https://kutadgubiligkitab.github.io/videosaver-control/ios/VideoSaver.shortcut> is the new file (compare size or SHA-256).
+4. Only then set `"latest": 10` in `status-ios.json`. You may also change `update_message`. Commit and push.
+
+Do not raise `latest` before the new `.shortcut` file is live on the install page, or people will be sent to install a file that is not there yet. v8 does not show the update notice; anyone still on v8 needs to install v9 once. After that, later versions will notify them.
 
