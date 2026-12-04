@@ -44,9 +44,9 @@ Since app 1.4 the page makes v2 keys (128 chars) that also carry the content key
 ## iPhone shortcut
 
 The public install page is
-<https://videosaver.kutadgu-preview.workers.dev/>
+<https://videosaver-8mu.pages.dev/>
 (the signed shortcut is `site/VideoSaver.shortcut`, currently v9).
-The old GitHub Pages URL, <https://kutadgubiligkitab.github.io/videosaver-control/ios/>, redirects there.
+The old GitHub Pages URL, <https://kutadgubiligkitab.github.io/videosaver-control/ios/>, and the older Worker URL, <https://videosaver.kutadgu-preview.workers.dev/>, both redirect there.
 
 The shortcut still reads `status-ios.json` from this GitHub repo (raw `main`). That file is the source of truth for the kill switch and the update notice. `update_url` in it must stay the public Cloudflare address above.
 v8 only uses `enabled` and `message` (and optional `ttwid`).
@@ -72,10 +72,10 @@ Older copies of the shortcut (before v8) still read `status.json`.
 ./scripts/publish-ios.sh
 ```
 
-4. Wait until <https://videosaver.kutadgu-preview.workers.dev/VideoSaver.shortcut> is the new file (compare size or SHA-256).
+4. Wait until <https://videosaver-8mu.pages.dev/VideoSaver.shortcut> is the new file (compare size or SHA-256).
 5. Only then set `"latest": 10` in `status-ios.json`. You may also change `update_message`. Commit and push this repo.
 
 Do not raise `latest` before the new `.shortcut` file is live on the install page, or people will be sent to install a file that is not there yet. v8 does not show the update notice; anyone still on v8 needs to install v9 once. After that, later versions will notify them.
 
-The install page is a Cloudflare Worker with static assets (`wrangler.jsonc`). The API token used here can deploy Workers but cannot create a Pages project, so the public host is `*.workers.dev` rather than `videosaver.pages.dev`. The account workers.dev subdomain is `kutadgu-preview`.
+The install page is a Cloudflare Pages site. `videosaver.pages.dev` is reserved, so the assigned public host is <https://videosaver-8mu.pages.dev/>. Republish with `./scripts/publish-ios.sh` (`wrangler pages deploy`). The older Worker URL, <https://videosaver.kutadgu-preview.workers.dev/>, returns a 301 redirect to the Pages host (including the `.shortcut` path).
 
