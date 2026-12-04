@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VideoSaver</title>
+  <link rel="apple-touch-icon" href="icon.png?v=11">
+  <link rel="icon" type="image/png" href="icon.png?v=11">
   <style>
     body {
       font-family: system-ui, "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
@@ -78,6 +80,33 @@
       line-height: 1.7;
       color: #3b2f25;
     }
+    .icon-save {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0 0 1.45rem;
+    }
+    .icon-save .app-icon {
+      width: 5.5rem;
+      height: 5.5rem;
+      border-radius: 1.22rem;
+      display: block;
+      box-shadow: 0 6px 18px rgba(59, 47, 37, 0.16);
+    }
+    .icon-save-side { flex: 1; min-width: 0; }
+    .icon-save-side p { margin: 0; }
+    .icon-lead {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin: 0 0 0.65rem !important;
+    }
+    a.btn-save { padding: 0.55rem 1.05rem; }
+    .icon-hint {
+      margin: 0.5rem 0 0 !important;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: rgba(59, 47, 37, 0.78);
+    }
     .ver { margin-top: 1.5rem; color: rgba(59, 47, 37, 0.72); }
   </style>
 </head>
@@ -85,7 +114,7 @@
   <main>
     <h1>ۋىدىيو ساقلاش</h1>
     <p>دويىن، كۇۋەيشو، تىكتوك ۋە ئىنستاگرامدىكى ۋىدىيو ياكى رەسىملەرنى سۇ بەلگىسىز «رەسىملەر» گە ساقلايدۇ.</p>
-    <p><a class="btn" href="VideoSaver.shortcut?v=10">قىسقا يولنى چۈشۈرۈش</a></p>
+    <p><a class="btn" href="VideoSaver.shortcut?v=11">قىسقا يولنى چۈشۈرۈش</a></p>
     <ol>
       <li>ئۈستىدىكى كۇنۇپكىنى بېسىپ ھۆججەتنى چۈشۈرۈڭ.</li>
       <li>چۈشۈرۈلگەن ھۆججەتنى ئېچىڭ. ئېچىلمىسا «ھۆججەتلەر» گە ساقلاپ، ئاندىن ئۇ يەردە بېسىڭ.</li>
@@ -96,6 +125,16 @@
 
     <section class="guide" aria-labelledby="home-guide-title">
       <h2 id="home-guide-title">ئانا ئېكرانغا قوشۇش</h2>
+      <div class="icon-save">
+        <a href="icon.png?v=11" download="videosaver-icon.png">
+          <img class="app-icon" src="icon.png?v=11" width="1024" height="1024" alt="ۋىدىيو ساقلاش بەلگىسى">
+        </a>
+        <div class="icon-save-side">
+          <p class="icon-lead">ئانا ئېكراندىكى بەلگىنى چىرايلىق قىلىش ئۈچۈن، ئاۋۋال بەلگىنى «رەسىملەر» گە ساقلاڭ.</p>
+          <p><a class="btn btn-save" href="icon.png?v=11" download="videosaver-icon.png">بەلگىنى ساقلاش</a></p>
+          <p class="icon-hint">بەلگىنى بېسىپ تۇرۇپ «رەسىملەر» گە ساقلاڭ.</p>
+        </div>
+      </div>
       <ol class="guide-steps">
         <li>
           <figure>
@@ -198,10 +237,46 @@
             <svg class="phone" viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" role="presentation" aria-hidden="true">
               <rect x="10" y="22" width="100" height="200" rx="6" fill="#f6f1e8"/>
               <text x="18" y="42" font-size="6.3" font-family="system-ui, sans-serif" fill="#3b2f25" fill-opacity=".4">Cancel</text>
+              <rect x="76" y="29" width="28" height="16" rx="8" fill="#c9b8a8"/>
+              <text x="90" y="40.2" text-anchor="middle" font-size="6.4" font-family="system-ui, sans-serif" fill="#fff">Add</text>
+              <rect x="42" y="58" width="36" height="36" rx="9" fill="#5b3a7a"/>
+              <path d="M60 68.5v12.5m0 0l-4.2-4.2M60 81l4.2-4.2M51.5 86.5h17" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="60" cy="76" r="22" fill="none" stroke="#5b3a7a" stroke-width="1.15" opacity="0.4"/>
+              <circle cx="60" cy="76" r="27" fill="none" stroke="#5b3a7a" stroke-width="0.9" opacity="0.2"/>
+              <rect x="22" y="106" width="76" height="16" rx="5" fill="#fffdf9" stroke="#3b2f25" stroke-opacity=".12" stroke-width="1"/>
+              <text x="60" y="117" text-anchor="middle" font-size="6.2" font-family="system-ui, sans-serif" fill="#3b2f25">VideoSaver</text>
+              <rect x="20" y="130" width="80" height="62" rx="8" fill="#fffdf9" stroke="#5b3a7a" stroke-width="1.15"/>
+              <rect x="24" y="135" width="72" height="16" rx="5" fill="#5b3a7a"/>
+              <text x="60" y="146.2" text-anchor="middle" font-size="5.6" font-family="system-ui, sans-serif" fill="#fff">Choose Photo</text>
+              <text x="60" y="164.2" text-anchor="middle" font-size="5.6" font-family="system-ui, sans-serif" fill="#3b2f25">Take Photo</text>
+              <text x="60" y="180.2" text-anchor="middle" font-size="5.6" font-family="system-ui, sans-serif" fill="#3b2f25">Choose File</text>
+              <rect x="3.5" y="3.5" width="113" height="233" rx="20" fill="none" stroke="#3b2f25" stroke-width="2.25"/>
+              <rect x="47" y="9" width="26" height="6" rx="3" fill="#3b2f25"/>
+              <rect x="47" y="226" width="26" height="3" rx="1.5" fill="#3b2f25" fill-opacity=".22"/>
+            </svg>
+          </figure>
+          <p><span class="n">5</span>كىچىك بەلگىنى بېسىڭ، «رەسىم تاللاش» <span class="en" lang="en">(Choose Photo)</span> نى تاللاپ، ساقلىغان بەلگىنى تاللاڭ.</p>
+        </li>
+        <li>
+          <figure>
+            <svg class="phone" viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" role="presentation" aria-hidden="true">
+              <defs>
+                <linearGradient id="homeicon" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4a2a6e"/>
+                  <stop offset="1" stop-color="#8c2a56"/>
+                </linearGradient>
+              </defs>
+              <rect x="10" y="22" width="100" height="200" rx="6" fill="#f6f1e8"/>
+              <text x="18" y="42" font-size="6.3" font-family="system-ui, sans-serif" fill="#3b2f25" fill-opacity=".4">Cancel</text>
               <rect x="76" y="29" width="28" height="16" rx="8" fill="#5b3a7a"/>
               <text x="90" y="40.2" text-anchor="middle" font-size="6.4" font-family="system-ui, sans-serif" fill="#fff">Add</text>
-              <rect x="42" y="72" width="36" height="36" rx="9" fill="#5b3a7a"/>
-              <path d="M60 82.5v12.5m0 0l-4.2-4.2M60 95l4.2-4.2M51.5 100.5h17" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="42" y="72" width="36" height="36" rx="9" fill="url(#homeicon)"/>
+              <path d="M53.4 77.4v10.4c0 .66.74 1.05 1.32.7l8.4-5.2c.54-.34.54-1.06 0-1.4l-8.4-5.2c-.58-.35-1.32.04-1.32.7z" fill="#fff6ee"/>
+              <g fill="none" stroke="#fff6ee" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M60 90.4v5.6"/>
+                <path d="M57 94.2l3 2.8 3-2.8"/>
+                <path d="M54.6 99.2h10.8"/>
+              </g>
               <rect x="22" y="122" width="76" height="18" rx="5" fill="#fffdf9" stroke="#3b2f25" stroke-opacity=".12" stroke-width="1"/>
               <text x="60" y="134.2" text-anchor="middle" font-size="6.2" font-family="system-ui, sans-serif" fill="#3b2f25">VideoSaver</text>
               <rect x="3.5" y="3.5" width="113" height="233" rx="20" fill="none" stroke="#3b2f25" stroke-width="2.25"/>
@@ -209,13 +284,13 @@
               <rect x="47" y="226" width="26" height="3" rx="1.5" fill="#3b2f25" fill-opacity=".22"/>
             </svg>
           </figure>
-          <p><span class="n">5</span>ئوڭ ئۈستىدىكى «قوشۇش» <span class="en" lang="en">(Add)</span> نى بېسىڭ.</p>
+          <p><span class="n">6</span>ئوڭ ئۈستىدىكى «قوشۇش» <span class="en" lang="en">(Add)</span> نى بېسىڭ.</p>
         </li>
       </ol>
       <p class="guide-note">ئاندىن ۋىدىيونىڭ ئۇلانمىسىنى كۆچۈرۈپ، شۇ بەلگىنى باسسىڭىزلا ساقلىنىدۇ.</p>
     </section>
 
-    <p class="ver">نەشرى: 10</p>
+    <p class="ver">نەشرى: 11</p>
   </main>
   <script>
     // Anonymous counters: one beacon on page load, one on the download button. No cookies, no personal data.
@@ -225,7 +300,7 @@
         try { fetch(B + e + "&t=" + Date.now(), { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(function () {}); } catch (x) {}
       }
       ping("visit");
-      var b = document.querySelector("a.btn");
+      var b = document.querySelector('a.btn[href*="VideoSaver.shortcut"]');
       if (b) b.addEventListener("click", function () { ping("dl"); });
     })();
   </script>

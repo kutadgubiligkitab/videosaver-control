@@ -45,7 +45,7 @@ Since app 1.4 the page makes v2 keys (128 chars) that also carry the content key
 
 The public install page is
 <https://videosaver-8mu.pages.dev/>
-(the signed shortcut is `site/VideoSaver.shortcut`, currently v10).
+(the signed shortcut is `site/VideoSaver.shortcut`, currently v11).
 The old GitHub Pages URL, <https://kutadgubiligkitab.github.io/videosaver-control/ios/>, and the older Worker URL, <https://videosaver.kutadgu-preview.workers.dev/>, both redirect there.
 
 The shortcut still reads `status-ios.json` from this GitHub repo (raw `main`). That file is the source of truth for the kill switch and the update notice. `update_url` in it must stay the public Cloudflare address above.
@@ -62,10 +62,10 @@ The user can tap «كېيىنچە» and continue saving. If the phone cannot fet
 
 Older copies of the shortcut (before v8) still read `status.json`.
 
-### Publishing a new iPhone version (example: 10)
+### Publishing a new iPhone version (example: 11)
 
-1. In the shortcut source, set `@appVer` to `"10"`, then build and sign.
-2. Replace `site/VideoSaver.shortcut` and update `site/index.html` (`نەشرى: 10` and the download link `?v=10`). Leave `latest` unchanged for now.
+1. In the shortcut source, set `@appVer` to `"11"`, then build and sign.
+2. Replace `site/VideoSaver.shortcut` and update `site/index.html` (`نەشرى: 11` and the download link `?v=11`). Leave `latest` unchanged for now.
 3. Republish with one command (needs `CLOUDFLARE_API_TOKEN`):
 
 ```bash
@@ -73,7 +73,7 @@ Older copies of the shortcut (before v8) still read `status.json`.
 ```
 
 4. Wait until <https://videosaver-8mu.pages.dev/VideoSaver.shortcut> is the new file (compare size or SHA-256).
-5. Only then set `"latest": 10` in `status-ios.json`. You may also change `update_message`. Commit and push this repo.
+5. Only then set `"latest": 11` in `status-ios.json`. You may also change `update_message`. Commit and push this repo.
 
 Do not raise `latest` before the new `.shortcut` file is live on the install page, or people will be sent to install a file that is not there yet. v8 does not show the update notice; anyone still on v8 needs to install v9 once. After that, later versions will notify them.
 
