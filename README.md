@@ -45,7 +45,7 @@ Since app 1.4 the page makes v2 keys (128 chars) that also carry the content key
 
 The public install page is
 <https://videosaver-8mu.pages.dev/>
-(the signed shortcut is `site/VideoSaver.shortcut`, currently v9).
+(the signed shortcut is `site/VideoSaver.shortcut`, currently v10).
 The old GitHub Pages URL, <https://kutadgubiligkitab.github.io/videosaver-control/ios/>, and the older Worker URL, <https://videosaver.kutadgu-preview.workers.dev/>, both redirect there.
 
 The shortcut still reads `status-ios.json` from this GitHub repo (raw `main`). That file is the source of truth for the kill switch and the update notice. `update_url` in it must stay the public Cloudflare address above.
@@ -79,3 +79,15 @@ Do not raise `latest` before the new `.shortcut` file is live on the install pag
 
 The install page is a Cloudflare Pages site. `videosaver.pages.dev` is reserved, so the assigned public host is <https://videosaver-8mu.pages.dev/>. Republish with `./scripts/publish-ios.sh` (`wrangler pages deploy`). The older Worker URL, <https://videosaver.kutadgu-preview.workers.dev/>, returns a 301 redirect to the Pages host (including the `.shortcut` path).
 
+
+## Usage statistics
+
+`stats-worker/` is the Cloudflare Worker `videosaver-stats` (<https://videosaver-stats.kutadgu-preview.workers.dev>), a SQLite Durable Object.
+It stores only per-day counters (page visits, downloads, saves, saves per platform and per shortcut version) and a salted hash of a device-derived id (to count unique users).
+No IP addresses, video links, names or other personal data are stored.
+
+- `GET /p?e=visit|dl` is sent by the install page (page load and download button).
+- `GET /p?e=save&i=<sha256 of device name+model>&p=<platform>&v=<version>` is sent by shortcut v10+ as its last step, after the video is saved.
+- Limits: Workers rate limiter per IP (60 / min, the IP is never stored), 600 events / min overall, 100 saves / day per id.
+- The owner page is at a secret path (`/s/<key>`, the key is the Worker secret `STATS_KEY`; the full URL is kept in `videosaver-secrets/stats-url.txt`, not in this repo). Days use UTC+3.
+- Deploy: `cd stats-worker && npx wrangler@4 deploy`. Secrets: `wrangler secret put STATS_KEY` and `wrangler secret put SALT`.
